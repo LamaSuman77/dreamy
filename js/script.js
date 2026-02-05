@@ -34,17 +34,19 @@ const music = document.getElementById("bgMusic");
 const floatingText = document.getElementById("floatingText");
 
 // ----------------------------
-// FORCE autoplay (muted)
+// FORCE autoplay (muted initially)
 // ----------------------------
 music.volume = 0.7;
-music.play().catch(() => console.log("Autoplay muted"));
+music.muted = true;
+music.play().catch(() => console.log("Autoplay blocked"));
 
-// Unmute on first interaction
+// Unmute music on first user interaction
 function unmuteMusic() {
     music.muted = false;
     music.play();
 }
 
+// Trigger unmute on first click, touch, or keypress
 document.addEventListener("click", unmuteMusic, { once: true });
 document.addEventListener("touchstart", unmuteMusic, { once: true });
 document.addEventListener("keydown", unmuteMusic, { once: true });
@@ -53,7 +55,9 @@ document.addEventListener("keydown", unmuteMusic, { once: true });
 // Floating love text typing
 // ----------------------------
 const loveText = "Oeeee............\nSapana.....Hehe😘😘😘";
+
 let textIndex = 0;
+floatingText.style.color = "darkblue";
 
 function typeText() {
     if (textIndex < loveText.length) {
